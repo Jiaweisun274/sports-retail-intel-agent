@@ -1,0 +1,115 @@
+<svg viewBox="0 0 1040 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison: in the traditional workflow, an analyst manually writes SQL against the semantic layer for each business question, taking hours to days. In this project, an agent writes that SQL instead, in seconds, while the same human-built, tested semantic layer underneath is unchanged in both.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="480" fill="#ffffff"/>
+
+  <!-- ===================== ROW 1: TRADITIONAL ===================== -->
+  <text x="20" y="30" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="0.5" fill="#0f172a">TRADITIONAL WORKFLOW</text>
+
+  <!-- C1 SEC filings -->
+  <rect x="20" y="56" width="140" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="90" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">SEC EDGAR</text>
+  <text x="90" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">filings (raw)</text>
+
+  <line x1="160" y1="92" x2="178" y2="92" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C2 ETL -->
+  <rect x="180" y="56" width="110" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="235" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">ETL</text>
+
+  <line x1="290" y1="92" x2="308" y2="92" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C3 Semantic layer (row1) -->
+  <rect x="310" y="56" width="190" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="405" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Semantic layer</text>
+  <text x="405" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">(SQL views: margin,</text>
+  <text x="405" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">turnover, etc.)</text>
+
+  <line x1="500" y1="92" x2="518" y2="92" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C4 Business question -->
+  <rect x="520" y="56" width="140" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="590" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">Business</text>
+  <text x="590" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">question</text>
+
+  <line x1="660" y1="92" x2="678" y2="92" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+  <!-- C5 Analyst (highlighted, amber) -->
+  <rect x="680" y="56" width="190" height="72" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="775" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#92400e">Analyst</text>
+  <text x="775" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#92400e">writes SQL by hand</text>
+
+  <line x1="870" y1="92" x2="888" y2="92" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C6 Answer -->
+  <rect x="890" y="56" width="130" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="955" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">Answer /</text>
+  <text x="955" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">report</text>
+
+  <!-- Row1 sub-label under Analyst -->
+  <text x="775" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#92400e">hours&#8211;days</text>
+  <text x="775" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#92400e">queued behind other requests</text>
+
+  <!-- ===================== SHARED-LAYER CONNECTOR ===================== -->
+  <line x1="405" y1="128" x2="405" y2="340" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <text x="420" y="228" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#475569">same human-built,</text>
+  <text x="420" y="244" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#475569">tested SQL views &#8212;</text>
+  <text x="420" y="260" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#475569">unchanged either way</text>
+
+  <!-- ===================== ROW 2: THIS PROJECT ===================== -->
+  <text x="20" y="314" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="0.5" fill="#0f172a">THIS PROJECT&#8217;S WORKFLOW</text>
+
+  <!-- C1 SEC filings -->
+  <rect x="20" y="340" width="140" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="90" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">SEC EDGAR</text>
+  <text x="90" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">filings (raw)</text>
+
+  <line x1="160" y1="376" x2="178" y2="376" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C2 ETL -->
+  <rect x="180" y="340" width="110" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="235" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">ETL</text>
+
+  <line x1="290" y1="376" x2="308" y2="376" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C3 Semantic layer (row2, identical to row1) -->
+  <rect x="310" y="340" width="190" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="405" y="364" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Semantic layer</text>
+  <text x="405" y="381" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">(SQL views: margin,</text>
+  <text x="405" y="396" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">turnover, etc.)</text>
+
+  <line x1="500" y1="376" x2="518" y2="376" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C4 Business question -->
+  <rect x="520" y="340" width="140" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="590" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">Business</text>
+  <text x="590" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">question</text>
+
+  <line x1="660" y1="376" x2="678" y2="376" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <!-- C5 Agent (highlighted, teal) -->
+  <rect x="680" y="340" width="190" height="72" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <text x="775" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#115e59">Agent</text>
+  <text x="775" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#115e59">writes SQL live</text>
+
+  <line x1="870" y1="376" x2="888" y2="376" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- C6 Answer -->
+  <rect x="890" y="340" width="130" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="955" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">Answer /</text>
+  <text x="955" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">report</text>
+
+  <!-- Row2 sub-label under Agent -->
+  <text x="775" y="432" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#115e59">seconds &#8212; self-service</text>
+  <text x="775" y="448" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-style="italic" fill="#115e59">guardrailed: read-only, single SELECT</text>
+</svg>

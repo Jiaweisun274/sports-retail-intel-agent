@@ -1,0 +1,49 @@
+{
+  "cik": 9999999,
+  "entityName": "TESTCO INC",
+  "sic": "3949",
+  "sicDescription": "Sporting & Athletic Goods, NEC",
+  "facts": {
+    "us-gaap": {
+      "Revenues": {
+        "units": {
+          "USD": [
+            {"start": "2016-06-01", "end": "2016-08-31", "val": 8400000000, "fy": 2017, "fp": "Q1", "form": "10-Q", "filed": "2016-09-20", "accn": "0000320187-16-000123"},
+            {"start": "2017-06-01", "end": "2017-08-31", "val": 9000000000, "fy": 2018, "fp": "Q1", "form": "10-Q", "filed": "2017-09-20", "accn": "0000320187-17-000123"}
+          ]
+        }
+      },
+      "RevenueFromContractWithCustomerExcludingAssessedTax": {
+        "units": {
+          "USD": [
+            {"start": "2018-06-01", "end": "2018-08-31", "val": 9950000000, "fy": 2019, "fp": "Q1", "form": "10-Q", "filed": "2018-09-20", "accn": "0000320187-18-000123"},
+            {"start": "2019-06-01", "end": "2019-08-31", "val": 10650000000, "fy": 2020, "fp": "Q1", "form": "10-Q", "filed": "2019-09-20", "accn": "0000320187-19-000123"}
+          ]
+        }
+      },
+      "CostOfGoodsAndServicesSold": {
+        "units": {
+          "USD": [
+            {"start": "2018-06-01", "end": "2018-08-31", "val": 5500000000, "fy": 2019, "fp": "Q1", "form": "10-Q", "filed": "2018-09-20", "accn": "0000320187-18-000123"},
+            {"start": "2019-06-01", "end": "2019-08-31", "val": 5850000000, "fy": 2020, "fp": "Q1", "form": "10-Q", "filed": "2019-09-20", "accn": "0000320187-19-000123"}
+          ]
+        }
+      },
+      "InventoryNet": {
+        "units": {
+          "USD": [
+            {"end": "2018-08-31", "val": 5300000000, "fy": 2019, "fp": "Q1", "form": "10-Q", "filed": "2018-09-20", "accn": "0000320187-18-000123"},
+            {"end": "2019-08-31", "val": 6100000000, "fy": 2020, "fp": "Q1", "form": "10-Q", "filed": "2019-09-20", "accn": "0000320187-19-000123"}
+          ]
+        }
+      },
+      "SomeUnmappedTagWeDontCareAbout": {
+        "units": {
+          "USD": [
+            {"end": "2019-08-31", "val": 42, "fy": 2020, "fp": "Q1", "form": "10-Q", "filed": "2019-09-20", "accn": "0000320187-19-000123"}
+          ]
+        }
+      }
+    }
+  }
+}

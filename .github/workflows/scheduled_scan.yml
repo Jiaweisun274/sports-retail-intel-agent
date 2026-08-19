@@ -1,0 +1,59 @@
+name: Weekly ETL refresh + anomaly scan
+
+# This is the "autonomous" half of the project actually running unattended:
+# no human triggers this. It refreshes financial data from SEC EDGAR, then
+# runs the anomaly scan + agentic watch-memo drafting, and commits the memo
+# back to the repo so it's visible without anyone needing to run anything.
+#
+# Requires repo secrets: DATABASE_URL, AGENT_DATABASE_URL, ANTHROPIC_API_KEY,
+# SEC_EDGAR_USER_AGENT (see .env.example for the format of each).
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"  # every Monday 13:00 UTC
+  workflow_dispatch: {}   # allow manual "Run workflow" trigger from the Actions tab
+
+jobs:
+  refresh-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh data from SEC EDGAR
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SEC_EDGAR_USER_AGENT: ${{ secrets.SEC_EDGAR_USER_AGENT }}
+        run: python -m src.etl.load_to_postgres
+
+      - name: Apply latest derived-metrics views
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python -c "
+          import os, psycopg2
+          conn = psycopg2.connect(os.environ['DATABASE_URL'])
+          with conn.cursor() as cur:
+              cur.execute(open('src/transform/metrics_views.sql').read())
+          conn.commit()
+          "
+
+      - name: Run anomaly scan + draft watch memo
+        env:
+          AGENT_DATABASE_URL: ${{ secrets.AGENT_DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m src.scheduled.anomaly_scan
+
+      - name: Commit memo if one was written
+        run: |
+          git config user.name "scheduled-scan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/watch_memos/
+          git diff --cached --quiet || git commit -m "Weekly watch memo $(date -u +%Y-%m-%d)"
+          git push
